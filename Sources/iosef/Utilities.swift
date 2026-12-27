@@ -110,8 +110,13 @@ let filteredTools: Set<String> = {
     return Set(env.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) })
 }()
 
+/// Tools that only do something on visionOS. They're left out of the MCP tool list, which every
+/// agent carries in its context, unless `IOSEF_VISIONOS=1`. The CLI commands always work.
+private let visionOSTools: Set<String> = ["look", "recenter"]
+private let visionOSToolsEnabled = ProcessInfo.processInfo.environment["IOSEF_VISIONOS"] == "1"
+
 func isFiltered(_ name: String) -> Bool {
-    filteredTools.contains(name)
+    filteredTools.contains(name) || (visionOSTools.contains(name) && !visionOSToolsEnabled)
 }
 
 // MARK: - MCP content helpers

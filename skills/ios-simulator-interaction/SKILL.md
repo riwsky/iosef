@@ -6,8 +6,10 @@ description: >-
   the screen, tapping buttons, reading accessibility trees, finding elements
   by selector, asserting UI state, scripting multi-step test flows, installing
   and launching apps, reading simulator logs, or performing gestures like
-  drag-reorder, swipe-to-delete, pinch-to-zoom, rotate, and scrolling. If you're doing anything with
-  an iOS simulator, use this skill.
+  drag-reorder, swipe-to-delete, pinch-to-zoom, rotate, and scrolling. Also
+  covers the watchOS and visionOS (Apple Vision Pro) simulators: windows,
+  volumes, and immersive spaces. If you're doing anything with an iOS,
+  watchOS, or visionOS simulator, use this skill.
 ---
 
 # iOS Simulator Interaction
@@ -233,6 +235,10 @@ dragHandle.accessibilityLabel = "Reorder"
 ```
 
 Then the AX tree shows: `AXImage "Reorder" (374±12, 221±7)` — use center (374, 221).
+
+## visionOS (Apple Vision Pro simulator)
+
+Read [visionos.md](visionos.md) before driving a visionOS simulator. Touches become gaze + pinch there, and it covers aiming in 3D, moving the viewpoint (`iosef look`) and finding lost windows (`iosef recenter`).
 
 ## Command Quick Reference
 
